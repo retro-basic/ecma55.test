@@ -4,7 +4,7 @@
 **Repository: \<[http://source.retro-basic.net/ecma55.test](http://source.retro-basic.net/ecma55.test)\>**  
 **Version: 1.0!0 (alpha)**  
 **Environments: ECMA55 (Minimal BASIC)**  
-**Compliance: Retro-Frame 1.0**  
+**Compliance: Retro-Frame 1.1**  
 **License: MIT (see `LICENSE`)**  
 
 Copyright (c) 2026 Ingo Boehmer \<ingo@retro-leisure.net\>

@@ -43,9 +43,9 @@ SOFTWARE.
 Change history
 -------------------------------------------------------------------------------
 
-2026-02-16 : 01.00!00 : Ingo
+2026-12-18 : 01.00!00 : Ingo
 
-  Draft.
+  Initial version.
 
 
 Contents
@@ -108,6 +108,7 @@ Contents
      7.1  EXPR01.BAS - Simple operator expressions with two operands
      7.2  EXPR02.BAS - Simple use of built-in functions
      7.3  EXPR03.BAS - More complex operator expressions
+     7.4  EXPR04.BAS - Non-fatal floating point exceptions (infinity)
 
  8. FOR AND NEXT STATEMENTS (ECMA-55 CHAPTER 13)
      8.1  FOR01.BAS - Simple loop to print numbers from 1 to 5
@@ -747,6 +748,29 @@ This program should always run successfully and output the following sequence:
 While the expression and the last value in parenthesis are printed as a
 string, the second last value in each line is calculated by the corresponding
 expression and should equal the value in parenthesis.
+
+
+7.4 EXPR04.BAS - Non-fatal floating point exceptions (infinity)
+-------------------------------------------------------------------------------
+
+This program should always run successfully and output the following sequence:
+
+  1 / 0 =  INFINITY (INFINITY)
+  -1 / 0 = -INFINITY (-INFINITY)
+  1.0 / 0.0 =  INFINITY (INFINITY)
+  -1.0 / 0.0 = -INFINITY (-INFINITY)
+  1.0E+30 * 2.0E+30 * ... * 9.0E+30 =  INFINITY (INFINITY)
+  -1.0E+30 * 2.0E+30 * ... * 9.0E+30 = -INFINITY (-INFINITY)
+  1234567 ^ 1234567 =  INFINITY (INFINITY)
+  -1234567 ^ 1234567 = -INFINITY (-INFINITY)
+  0 ^ (-1) =  INFINITY (INFINITY)
+  0 ^ (-0.1) =  INFINITY (INFINITY)
+  0.0 ^ (-1.0) =  INFINITY (INFINITY)
+  0.0 ^ (-0.1) =  INFINITY (INFINITY)
+
+If the interpreter does not handle floating point exceptions properly, it may
+print an error message and abort execution. However, we expect that the
+recommended recovery procedures according to ECMA-55, chapter 8.5 are applied.
 
 
 8. FOR AND NEXT STATEMENTS (ECMA-55 CHAPTER 13)
